@@ -101,4 +101,18 @@ Input:
 Output:
 15
 
+6.Write a program that reads an integer and prints whether the number is Odd or Even using Ternary operator.
+
+code:
+
+n = int(input())
+ans = "Even" if n % 2 == 0 else "Odd"
+print(ans)
+
+Input:
+5
+
+Output:
+odd
+
   
