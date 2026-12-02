@@ -48,6 +48,57 @@ Output:
 34.1
 34
 
-3.
+3.Given two integers A and B, print their sum, difference,product, quotient and remainder each on a new line.
+
+code:
+
+a,b=map(int, input().split())
+print(a+b)
+print(a-b)
+print(a*b)
+if a<0 or b<0 :
+  q=abs(a)//abs(b)
+  m=abs(a)%abs(b)
+  print(q*-1)
+  print(m*-1)
+else:
+  print(a//b)
+  print(a%b)
+
+Input:
+4 5
+
+Output:
+9
+-1
+20
+0
+4
+
+4.Write the program to execute conversion of other datatype.
+
+code:
+
+n = int(input())
+print(chr(n))
+
+Input:
+97
+
+Output:
+a
+
+5.You are given an integer counter. Perform the following operations in order:
+
+code:
+
+num = int(input())
+print(((num + 5)* 2)- 3)
+
+Input:
+4
+
+Output:
+15
 
   
