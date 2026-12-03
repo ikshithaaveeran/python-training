@@ -115,4 +115,167 @@ Input:
 Output:
 odd
 
+7.Write a program that reads an integer and print greatest among tree number using Ternary operator.
+
+code:
+
+a = int(input())
+b = int(input())
+c = int(input())
+if a > b and a > c:
+  print(a)
+elif b > a and b > c:
+  print(b)
+else:
+  print(c)
+
+Input:
+4
+89
+34
+
+Output:
+89
+
+8.Write a program that reads a single character representing a digit ('0' to '9') and prints its integer value.
+
+code:
+
+ch = input()
+
+print(int(ch))
+
+Input:
+'7'
+
+Output:
+7
+
+9.Write a program that asks the user to enter their name (a single word).
+Then, print a personalized greeting using that name in a sentence.
+
+code:
+
+name = input()
+print(f"Hi {name}, welcome to the programming class!")
+
+Input:
+ikshi
+
+Output:
+Hi ikshi, welcome to the programming class!
+
+10.John wants to learn how to calculate the total and average marks of a student in programming.
+Write a program that reads the student's name and marks in five subjects. Then calculate and print:
+
+code:
+
+name = input()
+mark1 = int(input())
+mark2 = int(input())
+mark3 = int(input())
+mark4 = int(input())
+mark5 = int(input())
+total = mark1+mark2+mark3+mark4+mark5
+average = total/5
+print(f"Student Name: {name}")
+print(f"Total Marks: {total}")
+print(f"Average Marks: {average:.2f}")
+
+Input:
+Venkades
+45
+78
+62
+55
+80
+
+Output:
+Student Name: Venkades
+Total Marks: 320
+Average Marks: 64.00
+
+11.Veena wants to learn how to calculate the area of different shapes (Square, Rectangle, Circle, Triangle) and implement it in programming.
+Write a program to calculate the area of each shape based on the given inputs.
+
+code:
+
+s=int(input())
+l=int(input())
+b=int(input())
+r=int(input())
+base=int(input())
+height=int(input())
+circle=3.14*r*r
+print(f"Area of Square={s*s}")
+print(f"Area of Rectangle={l*b}")
+print(f"Area of Circle={circle:.2f}")
+print(f"Area of Triangle={0.5*base*height:g}")
+
+Input:
+2
+3
+2
+3
+6
+5
+
+Output:
+Area of Square=4
+Area of Rectangle=6
+Area of Circle=28.26
+Area of Triangle=15
+
+12.Veena wants to learn how to calculate the perimeter of different shapes — Square, Rectangle, Circle, and Triangle — to implement them in programming.
+Write a program that reads the required dimensions and calculates the perimeter of each shape using the given formulas:
+
+code:
+
+s=int(input())
+l=int(input())
+w=int(input())
+r=int(input())
+base=int(input())
+side1=int(input())
+side2=int(input())
+circle=3.14*2*r
+print(4*s)
+print(2*(l+w))
+print(f"{circle:.2f}")
+print(side1+base+side2
+
+Input:
+9
+8
+7
+6
+5
+4
+3
+
+Output:
+36
+30
+37.68
+12
+
+13.Priya is writing a program that needs to take two kinds of input from the user — first an integer, and then a sentence on the next line.
+However, after entering the integer, when she tries to type the sentence, the program immediately skips the input line and prints an empty output.
+Write a program that correctly reads both the integer and the sentence, and then prints them on separate lines
+
+code:
+
+num = int(input())
+sentence = input()
+print(num)
+print(sentence)
+
+Input:
+7
+Learning program is fun
+
+Output:
+7
+Learning program is fun
+
   
