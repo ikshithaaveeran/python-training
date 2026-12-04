@@ -1,1 +1,366 @@
+1.An online shopping application provides discounts to customers based on their total purchase amount. Write a Python program to calculate the discount amount and the final bill based on the following conditions:
+
+Code:
+
+amt=int(input())
+if amt>10000:
+  dis = amt*0.2
+elif amt>=5000:
+  dis = amt*0.1
+elif amt>=2000:
+  dis = amt*0.05
+else:
+  dis = 0
+bill=amt-dis 
+print(f"Discount Amount: {dis:.2f}")
+print(f"Final Bill: {bill:.2f}")
+
+Input:
+12000
+
+Output:
+Discount Amount: 2400.00
+Final Bill: 9600.00
+
+2.A college evaluates students based on their marks in five subjects. Write a Python program to calculate the total marks, average marks, and grade of a student based on the given grading system.
+
+code:
+
+s1=int(input())
+s2=int(input())
+s3=int(input())
+s4=int(input())
+s5=int(input())
+t=s1+s2+s3+s4+s5
+avg=t/5
+print(f"Total Marks: {t}")
+print(f"Average Marks: {avg:.2f}")
+if avg >=90:
+  grade ='A'
+elif avg >=80:
+  grade ='B'
+elif avg >=70:
+  grade ='C'
+elif avg >=60:
+  grade ='D'
+elif avg >=50:
+  grade ='E'
+else:
+  grade ='Fail'
+print(f"Grade: {grade}")
+
+Input:
+95
+92
+88
+90
+85
+
+Output:
+Total Marks: 450
+Average Marks: 90.00
+Grade: A
+
+3.An ATM allows customers to withdraw money based on certain conditions. Write a Python program to validate the withdrawal request and display the remaining account balance or an appropriate error message.
+
+Code:
+
+bal = int(input())
+amt = int(input())
+remain = bal-amt
+if amt <=0:
+  print("Invalid withdrawal amount")
+elif amt%100 != 0:
+  print("Withdrawal amount must be a multiple of 100")
+elif amt>bal:
+  print("Insufficient balance")
+elif remain <1000:
+  print("Minimum balance of Rs. 1000 must be maintained")
+else:
+  print(f"Remaining Balance: {remain}")
+
+Input:
+5000
+2000
+
+Output:
+Remaining Balance: 3000
+
+4.An electricity board calculates the electricity bill based on the number of units consumed by a customer.
+
+code:
+
+unit = int(input())
+if unit <=100:
+  bill = unit *2
+elif unit <=200:
+  bill = ((unit -100)*3)+(100*2)
+elif unit <=300:
+  bill = ((unit -200)*5)+(100*2)+(100*3)
+else:
+  bill = ((unit -300)*7)+(100*2)+(100*3)+(100*5)
+print(f"Electricity Bill: Rs. {bill}")
+
+Input:
+250
+
+Output:
+Electricity Bill: Rs. 750
+
+5.A company provides bonuses to employees based on their years of experience.
+
+code:
+
+emp_sal=int(input())
+emp_exp=int(input())
+if emp_exp>10:
+  b=emp_sal*0.20
+elif emp_exp>=6:
+  b=emp_sal*0.15
+elif emp_exp>=3:
+  b=emp_sal*0.10
+else:
+  b=emp_sal*0.05
+tot=emp_sal+b
+print(f"Bonus: Rs. {b:.1f}")
+print(f"Final Salary: Rs. {tot:.1f}")
+
+Input:
+30000
+12
+
+Output:
+Bonus: Rs. 6000.0
+Final Salary: Rs. 36000.0
+
+6.A cinema provides ticket discounts based on the customer's age.
+
+code:
+
+age = int(input())
+price = int(input())
+if age<12:
+  dis = price*0.5
+elif age<=25:
+  dis = price*0.2
+elif age<=59:
+  dis = 0
+else:
+  dis = price*0.3
+tot = price-dis
+print(f"Discount: Rs. {dis:.1f}")
+print(f"Final Ticket Price: Rs. {tot:.1f}")
+
+Input:
+20
+500
+
+Output:
+Discount: Rs. 100.0
+Final Ticket Price: Rs. 400.0
+
+7.A calendar application needs to identify whether a given year is a leap year.
+
+code:
+
+n=int(input())
+if n%400==0 or (n%4==0 and n%100!=0):
+ print("Leap Year")
+else:
+ print("Not a Leap Year")
+
+Input:
+2024
+
+Output:
+Leap Year
+
+8.A traffic management system receives a signal color as input and displays the appropriate instruction to the vehicles.
+
+code:
+
+c = input()
+if c == "Red":
+  print("Stop")
+elif c == "Yellow":
+  print("Get Ready")
+elif c == "Green":
+  print("Go")
+else:
+  print("Invalid signal")
+
+Input:
+Red
+
+Output:
+Stop
+
+9.A company determines an employee's attendance status based on the percentage of attendance.
+
+code:
+
+d = int(input())
+pre = int(input())
+att = (pre/d)*100
+print(f"Attendance Percentage: {att:.2f}%")
+if att>=95:
+ print("Excellent Attendance")
+elif att>=85:
+ print("Good Attendance")
+elif att>=75:
+ print("Eligible for Examination")
+else:
+ print("Not Eligible")
+
+Input:
+100
+96
+
+Output:
+Attendance Percentage: 96.00%
+Excellent Attendance
+
+10.A bank provides different annual interest rates based on the deposit amount.
+
+code:
+
+amt = int(input())
+if amt>500000:
+  intr = amt*0.08
+  mat = amt+intr
+elif amt>=200000:
+  intr = amt*0.06
+  mat = amt+intr
+elif amt>=50000:
+  intr = amt*0.04
+  mat = amt+intr
+else:
+  intr = amt*0.02
+  mat = amt+intr
+print(f"Annual Interest: Rs. {intr:.2f}")
+print(f"Maturity Amount: Rs. {mat:.2f}")
+
+Input:
+600000
+
+Output:
+Annual Interest: Rs. 48000.00
+Maturity Amount: Rs. 648000.00
+
+11.A mathematical application receives an integer from the user. Write a Python program to classify the given number based on the following conditions:
+
+code:
+
+n = int(input())
+if n ==0:
+  print("Zero")
+  print("Even")
+else:
+  if n>0:
+    print("Positive")
+  else:
+    print("Negative")
+  if n%2 == 0:
+    print("Even")
+  else:
+    print("Odd")
+
+Input:
+25
+
+Output:
+Positive
+Odd
+
+12.A smart water tank monitoring system displays the tank status based on the percentage of water available. Write a Python program to identify and display the current water level status according to the following conditions:
+
+code:
+
+n= int(input())
+if n == 0:
+  print("Empty Tank")
+elif n <=25:
+  print("Low Water")
+elif n <=75:
+  print("Medium Water")
+elif n <=99:
+  print("High Water")
+else:
+  print("Tank Full")
+
+Input:
+0
+
+Output:
+Empty tank
+
+13.A telecom company offers three mobile recharge plans with different prices, daily data limits, and validity periods. Write a Python program that accepts the plan number from the user and displays the corresponding plan details.
+
+code:
+
+n = int(input())
+if n == 1:
+  print("Plan Price: Rs. 199")
+  print("Daily Data: 1 GB/day")
+  print("Validity: 28 days")
+elif n == 2:
+  print("Plan Price: Rs. 299")
+  print("Daily Data: 2 GB/day")
+  print("Validity: 28 days")
+elif n==3:
+  print("Plan Price: Rs. 499")
+  print("Daily Data: 3 GB/day")
+  print("Validity: 56 days")
+else:
+  print("Invalid Plan")
+
+Input:
+1
+
+Output:
+Plan Price: Rs. 199
+Daily Data: 1 GB/day
+Validity: 28 days
+
+14.A parking facility charges customers based on the number of hours a vehicle is parked. Write a Python program to calculate the total parking fee according to the following pricing structure:
+
+code:
+
+n = int(input())
+if n <= 2:
+  amt = n*30
+elif n <=5:
+  amt = (n-2)*50 + (2*30)
+else:
+  amt = (n-5)*40 + (2*30) + (3*50)
+print(f"Parking Fee: Rs. {amt}")
+
+Input:
+2
+
+Output:
+Parking Fee: Rs. 60
+
+15.An insurance company provides policies based on the customer's age. Write a Python program to check whether a customer is eligible for an insurance policy and display the applicable premium amount according to the following conditions:
+
+code:
+
+n = int(input())
+if n <18:
+  print("Not Eligible")
+elif n<=30:
+  print("Premium: Rs. 5000")
+elif n<=45:
+  print("Premium: Rs. 7000")
+elif n<=60:
+  print("Premium: Rs. 10000")
+else:
+  print("Not Eligible")
+
+Input:
+25
+
+Output:
+Premium: Rs. 5000
+
 
