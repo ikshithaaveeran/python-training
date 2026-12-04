@@ -1,1 +1,16 @@
+1.Write a Python program to count the total number of digits in a given integer without converting the number into a string. The program should handle both positive and negative integers.
+
+code:
+
+num=abs(int(input()))
+count=0
+if num==0 :
+  print("1")
+else :
+    while num>0 :
+      num=num//10
+      count=count+1
+    print(count)
+
+Input:
 
