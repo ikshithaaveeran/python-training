@@ -91,5 +91,20 @@ hello
 output:
 olleh
 
-6.
+6.Given a string, print its characters in reverse order. For example, hello becomes olleh.
+Important: Do not use slicing or any built-in reverse function. You can solve the problem by visiting the characters from the last position to the first and adding each character to the result.
+
+code:
+
+s = input()
+revstr=""
+for ch in s:
+  revstr=ch+revstr
+print(revstr)
+
+input:
+hello
+
+output:
+olleh
 
