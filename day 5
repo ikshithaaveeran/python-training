@@ -1,1 +1,343 @@
+Q1. Number Analysis in a Range 
+A number analysis application takes two integers, L and R. Look at every number from L to R.
+Write a program to:
+● Display all numbers divisible by both 3 and 5 within the range.
+● Count the numbers divisible by 3 only.
+● Count the numbers divisible by 5 only.
+● Calculate the sum of all numbers divisible by both 3 and 5.
+
+Code :
+
+a, b  = map(int, input().split())
+c1 = c2 = 0
+s =0
+print("Numbers: ",end = "")
+for i in range(a,b+1):
+    if i %3 == 0 and i %5 == 0:
+        print(i,end=" ")
+        s +=i
+    elif i %3 == 0:
+        c1 += 1
+    elif i %5 == 0:
+        c2 += 1
+print()
+print(f"Count Divisible by 3 Only: {c1}")
+print(f"Count Divisible by 5 Only: {c2}")
+print(f"Sum Divisible by Both: {s}")
+
+Input :
+1 30
+
+Output :
+umbers: 15 30
+Count Divisible by 3 Only: 8
+Count Divisible by 5 Only: 4
+Sum Divisible by Both: 45
+
+Q2. Magic Number
+Add the digits of a number. If the answer has more than one digit, add its digits again. Keep going until one 
+digit is left. If that final digit is 1, the number is a Magic Number.
+Write a Java program to check whether a given number is a Magic Number using looping and conditional 
+statements.
+
+Code :
+
+n = int(input())
+
+while n > 9:
+    s = 0
+    while n > 0:
+        dig = n % 10
+        s = s + dig
+        n = n // 10
+    n = s
+if n == 1:
+    print("Magic Number")
+else:
+    print("Not a Magic Number")
+
+Input :
+1729
+
+Output :
+Magic Number
+
+Q3.  Largest Repeated Digit 
+Given a positive integer N, find the largest digit that appears at least twice in the number.
+● Count how many times each digit appears. 
+● A digit that appears more than once is a repeated digit.
+● If several digits are repeated, print the largest one. 
+● If no digit is repeated, print -1. 
+
+Code :
+
+n = int(input())
+large = -1
+while n > 0:
+    dig = n % 10
+    temp = n // 10
+    while temp > 0:
+        digit = temp % 10
+        if digit == dig:
+            if dig > large:
+                large = dig
+        temp //= 10
+    n //= 10
+print(large)
+
+Input :
+5838252
+
+Output :
+8
+
+Q4.  Exactly K Divisors
+Given two integers N and K, find the smallest positive integer greater than N that has exactly K divisors.
+A divisor is a number that divides another number with no remainder. Approach: 
+● Start checking from N + 1. 
+● For each number, count its divisors.
+● Use a loop from 1 up to the number to test divisibility. 
+● If the divisor count equals K, print that number. 
+● Otherwise, move on to the next number. 
+
+Code :
+
+n, k = map(int, input().split())
+num = n+1
+while 1:
+    i = 1
+    count = 0
+    while i <= num:
+        if num % i ==0:
+            count += 1
+        i += 1
+    if count == k:
+        print(num)
+        break
+    num += 1
+
+Input :
+10 4
+
+Output :
+14
+
+Q5.  ATM PIN Security Analyzer
+A banking application checks whether a four-digit PIN is secure. A PIN is secure only if it follows all these rules: 
+● It has exactly four digits. 
+● It does not have all identical digits. 
+● The sum of the first two digits is not equal to the sum of the last two digits.
+● It has at least one even digit and one odd digit. Write a program to validate the PIN. 
+
+Code :
+
+n = int(input())
+temp = n
+count = 0
+same = 0
+even = odd = 0
+while n >0:
+    dig = n %10
+    count +=1
+    if dig == temp%10:
+        same +=1
+    if dig % 2 ==0:
+        even +=1
+    else:
+        odd +=1
+    n = n//10
+first_two = temp // 100
+last_two = temp % 100
+sum1 = first_two // 10 + first_two % 10
+sum2 = last_two // 10 + last_two % 10
+if count == 4 and same != 4 and sum1 != sum2 and even >0 and odd >0:
+    print("Secure PIN ")
+else:
+    print("Weak PIN ")
+
+Input :
+1234
+
+Output :
+Secure PIN 
+
+Q6.  Digital Payment Transaction Code Validator
+A digital payment application creates a transaction ID. The ID is valid only when it meets all these conditions: 
+● It has exactly 6 digits. 
+● The sum of its digits is divisible by 3. 
+● The first and last digits are not equal.
+● It has at least two even digits. 
+Write a program to validate the transaction ID using conditional statements and looping.
+
+Code :
+
+n = int(input())
+temp = n
+s = 0
+count = 0
+even = 0
+while n >0:
+    dig = n %10
+    count += 1
+    s += dig
+    if dig % 2 ==0:
+        even +=1
+    n = n//10
+first = temp //100000
+last = temp %10
+if count == 6 and s % 3 ==0 and first != last and even >=2:
+    print("Valid Transaction ID")
+else:
+    print("Invalid Transaction ID")
+
+Input :
+123456
+
+Output :
+Valid Transaction ID
+
+Q7.  Password Strength Checker 
+A website checks whether a password is strong. A strong password must have: 
+● At least 8 characters. 
+● At least one uppercase letter. 
+● At least one lowercase letter. 
+● At least one digit.
+● At least one special character (@, #, $, !). 
+Print Strong Password if all conditions are satisfied. Otherwise, print Weak Password. 
+
+Code :
+
+password = input()
+count = 0
+lowercase = uppercase = 0
+num = 0
+symbol = 0
+for ch in password:
+    count += 1
+    if ord(ch) >= 65 and ord(ch) <= 90:
+        uppercase +=1
+    if ord(ch) >= 97 and ord(ch) <= 122:
+        lowercase +=1
+    if ord(ch) >= 48 and ord(ch) <= 57:
+        num +=1
+    if ch == '@' or ch == '#' or ch == '$' or ch == '!':
+        symbol +=1
+if count >=8 and lowercase >=1 and uppercase >=1 and num >=1 and symbol >=1:
+    print("Strong Password ")
+else:
+    print("Weak Password ")
+
+Input :
+MyPass@123
+
+Output :
+Strong Password
+
+Q8.  Food Ordering and Billing System 
+A restaurant has this menu: 
+Option FoodItem Price 
+1 Burger Rs. 120 
+2 Pizza Rs. 250 
+3 Sandwich Rs. 100 
+4 French Fries Rs. 80 
+5 Exit -
+The customer keeps choosing items until they choose option 5 (Exit).
+Write a program using a loop and switch-case to: 
+● Accept multiple orders. 
+● Calculate the total bill.
+● Count the number of items ordered. 
+● Apply a 10% discount if the bill is more than Rs. 500. 
+
+Code :
+
+bill = 0
+count =0
+discount =0
+while True:
+    order = int(input())
+    if order == 1:
+        bill +=120
+        count +=1
+    elif order == 2:
+        bill +=250
+        count +=1
+    elif order == 3:
+        bill +=100
+        count +=1
+    elif order == 4:
+        bill +=80
+        count +=1
+    elif order == 5:
+        break
+if bill >500:
+    discount = bill *0.1
+print(f"Total Items: {count}")
+print(f"Total Bill: {bill}")
+print(f"Discount: {discount:.0f}")
+print(f"Final Bill: {bill-discount:.0f}")
+
+Input :
+2
+2
+1
+5
+
+Output:
+Total Items: 3
+Total Bill: 620
+Discount: 62
+Final Bill: 558
+
+Q9.  Battery Charging Simulator 
+A mobile phone battery starts at 30%. The program reads a list of commands: 
+● C: Charge the battery by 10%. 
+● U: Use the battery by 15%. 
+● S: Stop the process. 
+Conditions: 
+● The battery can never go above 100%. 
+● The battery can never go below 0%. 
+● When the battery reaches 100%, stop the charging operations. 
+● Display the final battery percentage. 
+
+Code :
+
+n = int(input())
+battery = 30
+command = input()
+for ch in command:
+    if ch == 'C':
+        battery += 10
+        if battery > 100:
+            battery = 100
+    elif ch == 'U':
+        battery -= 15
+        if battery < 0:
+            battery = 0
+    elif ch == 'S':
+        break
+    if battery == 100:
+        break
+print(f"Final Battery: {battery}%")
+
+Input :
+4
+C C U C
+
+Output :
+Final Battery: 45%
+
+Q10.  Lift Floor and Weight Validation System
+A building has a lift that travels between the Ground Floor (0) and the top floor. The lift can carry at most 500 kg. Write a Python program to simulate the lift based on user input. 
+Steps the program follows: 
+● Get the total number of floors in the building. 
+● Get the lift's starting floor. 
+● Get the number of passengers entering the lift. 
+● Get the weight of each passenger and find the total weight. 
+● If the total weight is more than 500 kg, display Overloaded and do not allow any movement.
+● If the weight is within the limit, accept the button presses: U moves one floor up and D moves one floor down.
+● The lift must not go below the Ground Floor (0) or above the top floor.
+● After all button presses, display the final floor. 
+
+Code :
+
 
