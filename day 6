@@ -22,3 +22,74 @@ output:
     *     
     *     
 * * * * * 
+
+2.Create and display three strings: one enclosed in single quotes, one in double quotes, and one in triple quotes. The triple-quoted string should contain two lines. No input is required.
+
+code:
+
+x=('Welcome to Python')
+y=("Python Programming")
+z=("""Python is easy to learn.
+It is a beginner-friendly language.""")
+print(x)
+print(y)
+print(z)
+
+input:
+no input
+
+output:
+Welcome to Python
+Python Programming
+Python is easy to learn.
+It is a beginner-friendly language.
+
+3.Given a string, find its length without using the len() function. Count every character, including spaces and symbols. You may use a loop and a counter.
+A minus sign is just another character. For example, the string -123 has length 4.
+
+code:
+
+a = input()
+count = 0
+for ch in a:
+ count = count + 1
+print(count)
+
+input:
+hello
+
+output:
+5
+
+4.Given a non-empty string, print its first, middle, and last characters in that order. Use indexing to access the characters.
+For the middle character, use index length // 2. This selects the right-middle character when the string has an even number of characters.
+
+code:
+
+a = input()
+mid=len(a)//2
+print(a[0],end=" ")
+print(a[mid],end=" ")
+print(a[-1])
+
+input:
+hello
+
+output:
+h l o
+
+5.Given a string, produce the same string with its characters in the opposite order.
+
+code:
+
+a = input()
+print(a[::-1])
+
+input:
+hello
+
+output:
+olleh
+
+6.
+
