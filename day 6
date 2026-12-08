@@ -108,3 +108,274 @@ hello
 output:
 olleh
 
+7.Given a string and a non-zero step value, print the characters selected by moving through the string in steps of that size.
+For a positive step, begin at the first character and move toward the end. For a negative step, begin at the last character and move toward the beginning. 
+If the step is greater than the string length, only the starting character is selected.
+
+code:
+
+t = int(input())
+for i in range(1, t+1):
+  s,step=input().split()
+  step=int(step)
+  print(s[::step])
+
+input:
+
+2
+abcdefgh 2
+planet -2
+
+output:
+
+aceg
+tnl
+
+8.Given a line of text, count how many English vowels and consonants it contains. Treat uppercase and lowercase letters the same. 
+The vowels are a, e, i, o, u; every other English letter is a consonant. Ignore spaces, digits, and punctuation.
+
+code:
+
+s = input()
+s = s.lower()
+countvowel =0
+countcon =0
+for ch in s:
+  if ch == 'a' or ch == 'e' or ch == 'i' or ch == 'o' or ch == 'u':
+    countvowel +=1
+  elif ord(ch)>=97 and ord(ch)<=122:
+    countcon +=1
+print(countvowel ,countcon)
+
+input:
+Hello World!
+
+output:
+3 7
+
+9.Check each character and add it to the count for its category.
+For example, in AbC@x9#, there are 2 uppercase letters, 2 lowercase letters, 1 digit, and 2 special characters.
+
+code:
+
+s = input()
+countupper = countlower = 0
+num =0
+special =0
+for ch in s:
+  if ch.isupper():
+    countupper +=1
+  elif ch.islower():
+    countlower +=1
+  elif ch.isdigit():
+    num +=1
+  else:
+    special +=1
+print(countupper)
+print(countlower)
+print(num)
+print(special)
+
+input:
+Hello World! 123
+
+output:
+2
+8
+3
+3
+
+10.Given a line containing English letters and spaces, output the string in uppercase, lowercase, and title case, in that order.
+For title case, capitalize the first letter of each space-separated word and make its remaining letters lowercase.
+Preserve the original spaces between words.
+
+code:
+
+s = input()
+print(s.upper())
+print(s.lower())
+print(s.title())
+
+input:
+Hello WORLD
+
+output:
+HELLO WORLD
+hello world
+Hello World
+
+11.Given a string and two characters, replace every occurrence of the first character with the second character. Print the resulting string.
+
+code:
+
+a = input()
+b = input()
+c = input()
+print(a.replace(b,c))
+
+input:
+banana
+a
+o
+
+output:
+bonono
+
+12.Given a string and a character, determine how many times that character appears in the string. 
+Count characters by examining the string one character at a time; do not use a built-in count() function. 
+The comparison is case-sensitive.
+
+code:
+
+string = input()
+char = input()
+count =0
+for ch in string:
+  if ch == char:
+    count +=1
+print(count)
+
+input:
+banana
+a
+
+output:
+3
+
+13.Given two strings, determine whether they are exactly equal. 
+The comparison is case-sensitive: strings are equal only if they have the
+same length and the same character at every position.
+
+code:
+
+m=input()
+n=input()
+if m==n:
+  print("Equal")
+else:
+  print("Not Equal")
+
+input:
+hello
+hello
+
+output:
+equal
+
+14.Given two non-empty strings, text and pattern, 
+determine whether pattern appears as a consecutive sequence of characters 
+in text. Do not use the in operator or a built-in substring search function.
+
+code:
+
+text=input()
+pattern=input()
+found=False
+for i in range(len(text)-len(pattern)+1):
+  if text[i:i+len(pattern)]==pattern:
+    found=True
+    break
+if found:
+  print("YES")
+else:
+  print("NO")
+
+input:
+helloworld
+world
+
+output:
+YES
+
+15.Given several test cases, convert strings into their ASCII values or convert ASCII values back into characters. 
+Use the equivalent of ord() to find a character’s ASCII value and chr() to convert an ASCII value into a character.
+
+code:
+
+time=int(input())
+for i in range(1, time+1):
+  operation = input()
+  if operation == "ENCODE":
+    s = input()
+    for ch in s:
+      print(ord(ch), end=" ")
+    print()
+  elif operation == "DECODE":
+    asci = input().split()
+    for ch in asci:
+      print(chr(int(ch)), end="")
+    print()
+
+input:
+5
+ENCODE
+Hello
+DECODE
+65 66 67
+ENCODE
+A z!
+DECODE
+32 48 126
+ENCODE
+Python
+
+output:
+72 101 108 108 111 
+ABC
+65 32 122 33 
+ 0~
+80 121 116 104 111 110 
+
+16.upper to lower and lower to upper without inbuilt function
+
+code:
+
+string=input()
+res=""
+for ch in string:
+  asciich=ord(ch)
+  if asciich >= 97 and asciich<=122:
+    asciich=asciich-32
+    res=res+chr(asciich)
+  else:
+    res=res+ch
+print(res)
+
+input:
+hello
+
+output:
+HELLO
+
+17.check whether it is palindrome or not
+
+code:
+
+string=input()
+start=0
+end=len(string)-1
+ind=True
+while start<=end:
+  if string[start]!=string[end]:
+    ind=False
+    break
+  start+=1
+  end-=1
+if ind:
+    print("palindrome")
+else:
+    print("Not a palindrome")
+
+input:
+madam
+
+output:
+palindrome
+
+
+
+
+
+
+
+
