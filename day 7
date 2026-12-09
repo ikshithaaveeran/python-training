@@ -1,0 +1,202 @@
+1.Read a sentence and count its words without using split().
+A word is a maximal sequence of non-whitespace characters. Spaces and tabs separate words; punctuation attached to a word does not count as a separate word. 
+Leading, trailing, or repeated whitespace does not affect the count. An empty or whitespace-only line contains zero words.
+
+Code :
+string = input()
+count =0
+word =False
+for ch in string:
+  if ch !=" " and ch != '\t':
+    if word == False:
+      count +=1
+      word = True
+  else:
+    word = False
+print(count)
+
+Input :
+Python is easy to learn
+Ouput:
+5
+
+2. Write a program that reads a paragraph and a search word, then reports whether the word occurs in the paragraph and how many times it appears.
+A match is a whole word: it must not be part of a longer sequence of letters or digits. Matching is case-insensitive, and punctuation separates words.
+
+Code :
+string = input().lower()
+text = input().lower()
+word = ""
+count =0
+for ch in string:
+    if ch >='a' and ch <='z' or ch >='0' and ch <='9':
+        word +=ch
+    else:
+        if word == text:
+            count +=1
+        word = ""
+if word == text:
+    count +=1
+if count >0:
+    print("Found: Yes")
+else:
+    print("Found: No")
+print("Occurrences:", count)
+
+Input:
+The cat sat. The CAT slept.
+cat
+
+Output:
+Found: Yes
+Occurrences: 2
+
+3. Given two strings, determine whether they are anagrams of each other. 
+Two strings are anagrams if one can be rearranged to form the other, meaning each letter occurs the same number of times in both strings.
+The strings contain only lowercase English letters.
+
+Code :
+str1 = input()
+str2 = input()
+count =0
+if len(str1) != len(str2):
+  print("NO")
+else:
+  for i in str1:
+    c1 = c2 =0
+    for j in str1:
+      if i ==j:
+        c1 +=1
+    for j in str2:
+      if i ==j:
+        c2 +=1
+    if c1 == c2:
+      count +=1
+  if count == len(str1):
+    print("YES")
+  else:
+    print("NO")
+
+Input :
+listen
+silent
+Output :
+YES
+
+4. Read a string and print each character exactly once, keeping only its first occurrence. The characters are case-sensitive.
+
+Code :
+string = input().lower()
+word = ""
+for ch in string:
+  ind = False
+  for char in word:
+    if char == ch:
+      ind = True
+      break
+  if ind == False:
+    word +=ch
+print(word)
+
+Input :
+programming
+Output :
+progamin
+
+5. Given a non-negative integer, display only its last four digits. Replace every preceding digit with *. If the number has four or fewer digits, display it unchanged.
+
+Code:
+n = input()
+length = len(n)-4
+if len(n) <=4:
+  print(n)
+else:
+  print('*'*length + n[-4:])
+
+Input:
+123456789
+Output :
+*****6789
+
+6. Read a person's full name and print the first character of each word in uppercase, with the initials separated by dots. Do not print a dot at the end.
+
+Code:
+n = input().split()
+up =""
+for ch in n:
+  if ch != ' ':
+    up = up + '.' + ch[0].upper()
+print(up[1:])
+
+Input :
+arun kumar raj
+Output :
+A.K.R
+
+7. Read a sentence and reverse the characters in each word while keeping the words in their original order.
+
+Code:
+string = input().split()
+for ch in string:
+  print(ch[::-1], end=" ")
+
+Input :
+Python is powerful
+Output :
+nohtyP si lufrewop
+
+8. Read a string and print the first character, scanning from left to right, that appears more than once in the string. If no character repeats, print No Repeating Character.
+Characters are case-sensitive. The input string contains no spaces.
+
+Code :
+string = input().lower()
+word = ""
+for ch in string:
+  ind = False
+  for char in word:
+    if char == ch:
+      print(ch)
+      break
+  break
+if ind ==False:
+  print("No Repeating Character")
+
+Input :
+programming
+Output :
+r
+
+9. Read a string and a character, then print the string with every occurrence of that character removed. Do not use a built-in replace() operation.
+
+Code :
+string = input().lower()
+letter = input().lower()
+res =""
+for i in string:
+  if i !=letter:
+    res = res + i
+print(res)
+
+Input :
+programming
+m
+Output :
+prograing
+
+10. Given a string, compress each consecutive group of identical characters by writing the character followed by the number of times it appears consecutively. 
+Include the count even when a character appears only once.
+
+Code :
+s = input()
+count = 1
+for i in range(len(s)):
+    if i< len(s)-1 and s[i] == s[i +1]:
+        count +=1
+    else:
+        print(s[i] + str(count), end="")
+        count =1
+
+Input:
+aaabbcccc
+Output :
+a3b2c4
