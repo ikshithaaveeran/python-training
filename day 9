@@ -1,1 +1,239 @@
+1.Given a list of integers, sort the values in ascending order without using any built-in sorting method. Implement the sorting logic yourself; you may use loops and comparisons.
+
+code:
+
+n=int(input())
+li=list(map(int,input().split()))
+for i in range(0,n):
+  for j in range(0,n-i-1):
+    if li[j]>li[j+1]:
+      li[j],li[j+1]=li[j+1],li[j]
+print(*li)
+
+input:
+5
+4 2 5 1 3
+
+Output:
+1 2 3 4 5
+
+2.Given a list of integers, remove duplicate values while preserving the order in which each value first appears. Print the resulting list separated by spaces.
+
+code:
+
+size=int(input())
+li=list(map(int,input().split()))
+li2=[]
+for i in li:
+  ind =False
+  for j in li2:
+    if i==j:
+      ind = True
+      break
+  if ind == False:
+    li2.append(i)
+print(*li2)
+
+input:
+6
+4 2 4 7 2 9
+
+Output:
+4 2 7 9
+
+3.Given an array of integers, swap every pair of adjacent elements from left to right: swap the elements at positions 1 and 2, then positions 3 and 4, and so on. 
+If the array has an odd number of elements, leave the final element unchanged.
+Print the resulting array on one line, with elements separated by spaces.
+
+code:
+
+n = int(input())
+x = list(map(int, input().split()))
+for i in range(0, n-1, 2):
+  x[i], x[i+1] = x[i+1], x[i]
+print(*x)
+
+input:
+5
+1 2 3 4 5
+
+output:
+2 1 4 3 5
+
+4.Given an array of n integers, swap each element at an odd-numbered position with the element immediately after it.
+Positions are 1-indexed, so swap positions (1, 2), (3, 4), (5, 6), and so on. If the array has an unmatched final element, leave it unchanged.
+
+code:
+
+n = int(input())
+a = list(map(int, input().split()))
+for i in range(0,n-1,2):
+  a[i], a[i+1] = a[i+1], a[i]
+print(*a) 
+
+input:
+5
+10 20 30 40 50
+
+output:
+20 10 40 30 50
+
+5.Given a list of integers, count how many times each distinct integer appears.
+Print one line for each distinct value, in the order it first appears in the list, using the format value - count times
+
+code:
+
+n=int(input())
+li=list(map(int, input().split()))
+res=[]
+for i in li:
+  for j in res:
+    if i == j:
+      break
+  else:
+    count=0
+    for j in li:
+      if i == j:
+        count +=1
+    print(i, "-",count, "times")
+    res.append(i)
+
+input:
+6
+2 3 2 4 3 2
+
+output:
+2 - 3 times
+3 - 2 times
+4 - 1 times
+
+6.Given a tuple of integers, determine whether it is a palindrome—that is, whether its elements are the same when read from left to right and from right to left.
+
+code:
+
+n = int(input())
+li = tuple(map(int,input().split()))
+rev = li[::-1]
+if li ==rev:
+  print("YES")
+else:
+  print("NO")
+
+input:
+5
+1 2 3 2 1
+
+output:
+YES
+
+7.Read the number of rows R and columns C, followed by R × C integers.
+Store them as a two-dimensional list and print the list as a matrix: print each row on its own line, with elements separated by single spaces.
+
+code:
+
+r, c = map(int, input().split())
+matrix = []
+for _ in range(r):
+    row = list(map(int, input().split()))
+    matrix.append(row)
+
+for row in matrix:
+    print(*row)
+
+code2:
+
+r,c =map(int,input().split())
+li =[]
+for row in range(0,r):
+  row_list = list(map(int,input().split()))
+  li.append(row_list)
+for row in li:
+  print(*row)
+
+input:
+2 3
+1 2 3
+4 5 6
+
+output:
+1 2 3
+4 5 6
+
+8.Given a list of integers and a non-negative integer K, rotate the list to the right by K positions.
+If K is greater than the list length, wrap around as needed. If K is 0, leave the list unchanged.
+
+code:
+
+s=int(input())
+a=list(map(int,input().split()))
+k=int(input())
+k=k%s
+a.reverse()
+a[0:k]=reversed(a[0:k])
+a[k:]=reversed(a[k:])
+print(a)
+
+input:
+5
+1 2 3 4 5
+2
+
+output:
+[4, 5, 1, 2, 3]
+
+9.Read a student's name, roll number, department, and mark on separate lines. Store the values in a tuple in that order, then print each value using the format shown below.
+
+code:
+
+name=input()
+n=int(input())
+dept=input()
+mark=int(input())
+print("Student Name:" ,name)
+print("Roll Number:" ,n)
+print("Department:" ,dept)
+print("Mark:" ,mark)
+
+input:
+Arun
+101
+CSE
+85
+
+output:
+Student Name: Arun
+Roll Number: 101
+Department: CSE
+Mark: 85
+
+10.An employee's ID, name, basic salary, and bonus are provided on separate lines. 
+Store these details in a tuple, calculate the total salary by adding the basic salary and bonus,
+and print each detail in the specified format.
+
+code:
+
+n=int(input())
+name=input()
+salary=int(input())
+bonus=int(input())
+total=salary+bonus
+print("Employee ID:",n)
+print("Employee Name:",name)
+print("Basic Salary:" ,salary)
+print("Bonus:" ,bonus)
+print("Total Salary:", total)
+
+input:
+501
+Priya
+25000
+5000
+
+output:
+Employee ID: 501
+Employee Name: Priya
+Basic Salary: 25000
+Bonus: 5000
+Total Salary: 30000
+
 
